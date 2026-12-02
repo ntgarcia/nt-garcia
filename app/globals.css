@@ -36,3 +36,21 @@ button:hover {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* The open hand, always, anywhere inside a project's image row (images,
+   gaps and the ‹ › arrows), whatever state they're in. */
+.project-carousel,
+.project-carousel *,
+.project-carousel *:hover,
+.project-carousel *:active,
+.project-carousel *:focus {
+  cursor: grab !important;
+}
+
+/* While an image row is being dragged, show the hand everywhere. */
+html.row-dragging,
+html.row-dragging * {
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}

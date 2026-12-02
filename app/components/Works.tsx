@@ -46,6 +46,55 @@ const ProjectRow = ({
     };
   }, [images]);
 
+  // Set when a drag moved far enough that the click at the end of it
+  // shouldn't open the lightbox.
+  const draggedRef = useRef(false);
+
+  /** Click-and-drag scrolling for mouse users; touch already swipes natively. */
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = rowRef.current;
+    if (!el || event.pointerType !== "mouse" || event.button !== 0) return;
+
+    // Stops the browser starting a text selection or native drag, which
+    // would flash the normal arrow cursor mid-drag.
+    event.preventDefault();
+    const startX = event.clientX;
+    const startScroll = el.scrollLeft;
+    draggedRef.current = false;
+    // Keep the hand cursor for the whole press, even if the mouse leaves
+    // the row or the browser re-checks what's under it while scrolling.
+    document.documentElement.classList.add("row-dragging");
+
+    const onMove = (move: PointerEvent) => {
+      const dx = move.clientX - startX;
+      if (!draggedRef.current && Math.abs(dx) < 5) return;
+      if (!draggedRef.current) {
+        draggedRef.current = true;
+        // Follow the mouse exactly instead of easing (scroll-smooth).
+        el.style.scrollBehavior = "auto";
+      }
+      el.scrollLeft = startScroll - dx;
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      el.style.scrollBehavior = "";
+      document.documentElement.classList.remove("row-dragging");
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  };
+
+  const onClickCapture = (event: React.MouseEvent) => {
+    if (draggedRef.current) {
+      event.stopPropagation();
+      event.preventDefault();
+      draggedRef.current = false;
+    }
+  };
+
   const scrollByAmount = (direction: 1 | -1) => {
     const el = rowRef.current;
     if (!el) return;
@@ -85,22 +134,29 @@ const ProjectRow = ({
         </p>
       )}
 
-      <div className="relative">
+      <div className="project-carousel relative">
         <div
           ref={rowRef}
           onScroll={updateScrollState}
-          className="no-scrollbar flex gap-1 overflow-x-auto scroll-smooth"
+          onPointerDown={onPointerDown}
+          onClickCapture={onClickCapture}
+          // Some browsers still start a native drag or text selection from
+          // mousedown, which swaps in the arrow cursor; block both.
+          onMouseDown={(event) => event.preventDefault()}
+          onDragStart={(event) => event.preventDefault()}
+          className="no-scrollbar flex gap-1 overflow-x-auto scroll-smooth select-none"
         >
           {images.map((src, index) => (
             <button
               key={index}
               onClick={() => onImageClick(images, index)}
-              className="flex-shrink-0 cursor-zoom-in"
+              className="flex-shrink-0"
             >
               <img
                 src={optimizedSrc(src, 828)}
                 alt={project.title}
                 onLoad={updateScrollState}
+                draggable={false}
                 className="h-[260px] sm:h-[360px] md:h-[480px] w-auto object-cover"
                 loading="lazy"
               />
