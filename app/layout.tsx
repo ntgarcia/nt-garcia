@@ -14,9 +14,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Nathan Garcia",
   description: "Portfolio Website",
-  icons: {
-    icon: "/n-logo.svg",
-  },
   openGraph: {
     title: "Nathan Garcia",
     description: "Portfolio Website",
