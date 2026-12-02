@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formatDateRange, sortedProjects, type Project } from "../data/projects";
+import { sortedProjects, type Project } from "../data/projects";
 import { optimizedSrc } from "../lib/imageUrl";
 import { projectImages } from "../lib/projectImages";
 import Lightbox from "./Lightbox";
@@ -54,17 +54,28 @@ const ProjectRow = ({
 
   return (
     <div className="py-6 border-t border-black/10">
-      <div className="flex items-baseline gap-4 mb-3">
-        <span className="text-[#666666]">{formatDateRange(project)}</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
         {PROJECT_LINKS_ENABLED ? (
           <Link
             href={`/projects/${project.slug}`}
-            className="font-medium text-black hover:opacity-70 transition-opacity"
+            className="text-base font-medium text-black hover:opacity-70 transition-opacity"
           >
             {project.title}
           </Link>
         ) : (
-          <h3 className="font-medium text-black">{project.title}</h3>
+          <h3 className="text-base font-medium text-black">{project.title}</h3>
+        )}
+        {project.tags.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-black/20 px-2.5 py-0.5 text-sm leading-none text-[#666666]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
