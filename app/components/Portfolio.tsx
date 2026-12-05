@@ -26,7 +26,10 @@ const LINKS = [
 const COPIES = [0, 1, 2];
 const MIDDLE = 1;
 
-const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
+// One live media query, read on every scroll, instead of a new one each time.
+let desktopQuery: MediaQueryList | null = null;
+const isDesktop = () =>
+  (desktopQuery ??= window.matchMedia("(min-width: 768px)")).matches;
 
 /** Keeps a project's scroll inside its second set of images (see ProjectColumn). */
 function wrapLoop(scroller: HTMLElement) {
@@ -199,6 +202,8 @@ export default function Portfolio() {
   const animationRef = useRef<number | null>(null);
   const draggedRef = useRef(false);
 
+  /** Width of one copy of the columns; measured on resize, not every scroll. */
+  const setWidthRef = useRef(0);
   const setWidth = () => {
     const rail = railRef.current;
     return rail ? rail.scrollWidth / COPIES.length : 0;
@@ -207,7 +212,7 @@ export default function Portfolio() {
   /** Moves the rail back into the middle copy if it has drifted out of it. */
   const wrap = () => {
     const rail = railRef.current;
-    const width = setWidth();
+    const width = setWidthRef.current;
     if (!rail || !width || !isDesktop()) return;
     if (rail.scrollLeft < width * 0.5) rail.scrollLeft += width;
     else if (rail.scrollLeft > width * 1.5) rail.scrollLeft -= width;
@@ -218,11 +223,13 @@ export default function Portfolio() {
   useLayoutEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
-    if (isDesktop()) rail.scrollLeft = setWidth();
+    setWidthRef.current = setWidth();
+    if (isDesktop()) rail.scrollLeft = setWidthRef.current;
 
-    let lastWidth = setWidth();
+    let lastWidth = setWidthRef.current;
     const observer = new ResizeObserver(() => {
       const width = setWidth();
+      setWidthRef.current = width;
       if (lastWidth && width && isDesktop()) {
         rail.scrollLeft = (rail.scrollLeft / lastWidth) * width;
       }
