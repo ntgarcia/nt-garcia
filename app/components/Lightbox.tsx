@@ -177,7 +177,7 @@ export default function Lightbox({
                 <Media
                   src={images[i]}
                   alt={`${title} - Image ${i + 1}`}
-                  optimizeWidth={1920}
+                  optimizeWidth={1080}
                   loading="eager"
                   className="h-auto max-h-full w-auto max-w-full object-contain"
                 />

@@ -82,9 +82,9 @@ export const projects: Project[] = [
     description:
       "Flyer, tour poster, and merch design for ISOxo's Hardcore Diva tour and one-off shows.",
     thumbnails: [
-      "/design/isoxo-hcd/01-ISOXO-HCD-TOUR-ANIMATED.gif",
+      "/design/isoxo-hcd/01-ISOXO-HCD-TOUR-ANIMATED.mp4",
       "/design/isoxo-hcd/02.jpg",
-      "/design/isoxo-hcd/03-HCD-ULTRA-TYPETREATMENTS.gif",
+      "/design/isoxo-hcd/03-HCD-ULTRA-TYPETREATMENTS.mp4",
       "/design/isoxo-hcd/HCD-NY-V2-EDIT.jpg",
     ],
   },
