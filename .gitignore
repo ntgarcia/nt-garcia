@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-quality source videos; the site serves the smaller copies in public/design
+/video-originals/

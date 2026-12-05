@@ -48,3 +48,16 @@ html.rail-dragging * {
   user-select: none !important;
   -webkit-user-select: none !important;
 }
+
+/* The open hand over the full-screen carousel, closed while dragging. */
+.lightbox-stage,
+.lightbox-stage * {
+  cursor: grab;
+}
+
+html.lightbox-dragging,
+html.lightbox-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}

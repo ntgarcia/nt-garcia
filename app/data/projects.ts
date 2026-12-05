@@ -29,8 +29,8 @@ export const projects: Project[] = [
     imageFolder: "/design/nh26",
     description: "Flyer designs for the Niteharts, Latenite, and VALORANT Takeover.",
     thumbnails: [
-      "/design/nh26/01nh26-main-lineup.jpg",
-      "/design/nh26/02nh26-latenite-lineup.jpg",
+      "/design/nh26/01NH26_Lineup_0805_0001_main_layout.jpg",
+      "/design/nh26/02NH26 LATENITE.png",
     ],
   },
   {
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     description:
       "Branding and marketing design for MRUHacks 2026, including the Journey to MRUHacks workshop series and applications campaign.",
     thumbnails: [
-      "/design/mruhacks2026/01-mruhacks2026-regopen.png",
+      "/design/mruhacks2026/01-mruhacks2026-regopen.jpg",
       "/design/mruhacks2026/02-MRUHACKS2026-HOODIEMOCKUP.png",
       "/design/mruhacks2026/MRUHacks2026-Sticker-IO-You-One.png",
     ],

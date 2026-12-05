@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { sortedProjects, type Project } from "../data/projects";
-import { optimizedSrc } from "../lib/imageUrl";
-import { imageSize, projectImages } from "../lib/projectImages";
+import { projectImages } from "../lib/projectImages";
 import Lightbox from "./Lightbox";
+import Media from "./Media";
 
 const LINKS = [
   { label: "Email", href: "mailto:naninf.work@gmail.com" },
@@ -139,7 +139,6 @@ function ProjectColumn({
             className="flex h-full flex-shrink-0 md:block md:h-auto"
           >
             {images.map((src, index) => {
-              const size = imageSize(src);
               return (
                 <button
                   key={src}
@@ -147,14 +146,11 @@ function ProjectColumn({
                   tabIndex={primary && set === 0 ? undefined : -1}
                   className="block h-full flex-shrink-0 hover:opacity-100 md:h-auto md:w-full"
                 >
-                  <img
-                    src={optimizedSrc(src, 828)}
+                  <Media
+                    src={src}
                     alt={`${project.title} - Image ${index + 1}`}
-                    width={size?.[0]}
-                    height={size?.[1]}
+                    optimizeWidth={828}
                     className="block h-full w-auto max-w-none md:h-auto md:w-full"
-                    loading="lazy"
-                    draggable={false}
                   />
                 </button>
               );
