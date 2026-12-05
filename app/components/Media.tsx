@@ -45,7 +45,8 @@ export default function Media({
       alt={alt}
       width={size?.[0]}
       height={size?.[1]}
-      className={className}
+      // Transparent images (PNG logos) sit on white, even on the dark carousel.
+      className={`bg-white ${className ?? ""}`}
       loading={loading}
       decoding="async"
       draggable={false}

@@ -27,7 +27,7 @@ export const projects: Project[] = [
     title: "Niteharts Year 2",
     tags: ["graphic", "web", "merch"],
     imageFolder: "/design/nh26",
-    description: "Flyer designs for the Niteharts, Latenite, and VALORANT Takeover.",
+    description: "Visual, graphic and merch designs for the Niteharts, Latenite, and VALORANT Takeover.",
     thumbnails: [
       "/design/nh26/01NH26_Lineup_0805_0001_main_layout.jpg",
       "/design/nh26/02NH26 LATENITE.png",
