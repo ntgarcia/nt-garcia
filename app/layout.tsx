@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Barlow } from "next/font/google";
 import "./globals.css";
 import AnimatedLayout from "./components/AnimatedLayout";
-import StickyHeader from "./components/StickyHeader";
-import StickyFooter from "./components/StickyFooter";
-import { HeroLogoProvider } from "./components/HeroLogoProvider";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["700"],
 });
 
 export const metadata: Metadata = {
@@ -35,12 +33,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistMono.variable} antialiased`}>
-        <HeroLogoProvider>
-          <StickyHeader />
-          <AnimatedLayout>{children}</AnimatedLayout>
-          <StickyFooter />
-        </HeroLogoProvider>
+      <body className={`${barlow.variable} antialiased`}>
+        <AnimatedLayout>{children}</AnimatedLayout>
       </body>
     </html>
   );

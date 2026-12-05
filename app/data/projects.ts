@@ -7,6 +7,8 @@ export type Project = {
   id: number;
   slug: string;
   title: string;
+  /** Shown on the right of the title in the list and column header. */
+  year?: string;
   tags: string[];
   client?: ProjectClient;
   /** Short note shown under the project: your contributions, collaborators, etc. */
@@ -20,11 +22,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 4,
-    slug: "niteharts2026",
-    title: "Niteharts 2026",
+    slug: "nitehartsyr2",
+    year: "2026",
+    title: "Niteharts Year 2",
     tags: ["graphic", "web", "merch"],
     imageFolder: "/design/nh26",
-    description: "Flyer designs for the Main Lineup and Latenite Lineup.",
+    description: "Flyer designs for the Niteharts, Latenite, and VALORANT Takeover.",
     thumbnails: [
       "/design/nh26/01nh26-main-lineup.jpg",
       "/design/nh26/02nh26-latenite-lineup.jpg",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
   {
     id: 12,
     slug: "mruhacks2026",
+    year: "2026",
     title: "MRUHacks 2026",
     tags: ["marketing", "graphic", "merch"],
     imageFolder: "/design/mruhacks2026",
@@ -47,10 +51,11 @@ export const projects: Project[] = [
   {
     id: 2,
     slug: "knock2-2026",
+    year: "2026",
     title: "Knock2 2026",
     tags: ["graphic", "merch", "motion"],
     description:
-      "Working alongside Zach Okami and Paul Kim on the visual and graphic design for Knock2's 2026 shows, including the Sound di Alarm release party in Tokyo (continuously updated).",
+      "Visual and graphic design for Knock2's 2026 shows, including the Sound di Alarm release party in Tokyo.",
     imageFolder: "/design/k2-2026",
     thumbnails: [
       "/design/k2-2026/01-K2-SDA-JP-FLYER-EDIT2.jpg",
@@ -60,15 +65,17 @@ export const projects: Project[] = [
   {
     id: 1,
     slug: "zdk2",
+    year: "2026",
     title: "ZDK2 — Zedd x Knock2",
     tags: ["graphic", "logo"],
     imageFolder: "/design/zdk2",
-    description: "Logo design for ZDK2.",
+    description: "Logo design for ZDK2, Zedd and Knock2's festival run for Summer 2026.",
     thumbnails: ["/design/zdk2/01-zdk2-logo-ig_0000_1.jpg"],
   },
   {
     id: 3,
     slug: "isoxo-hardcore-diva",
+    year: "2026",
     title: "ISOxo Hardcore Diva",
     tags: ["graphic", "web", "merch", "motion"],
     imageFolder: "/design/isoxo-hcd",
@@ -84,6 +91,7 @@ export const projects: Project[] = [
   {
     id: 9,
     slug: "cashmere-cat-9-vinyl",
+    year: "2026",
     title: "Cashmere Cat — 9 Vinyl Concept",
     tags: ["graphic"],
     imageFolder: "/design/concepts",
@@ -99,11 +107,12 @@ export const projects: Project[] = [
   {
     id: 5,
     slug: "mruhacks2025",
+    year: "2025",
     title: "MRUHacks 2025",
     tags: ["marketing", "graphic", "merch", "motion"],
     imageFolder: "/design/mruhacks2025",
     description:
-      "As the marketing lead for MRUHacks 2025, I helmed the branding, design, and overall social media presence for the hackathon. Along with my team — graphic designer Jashan Singh, social media strategist Meagan Valderrama, and copywriter Sage Odesanya — we delivered a fresh new look to the event.",
+      "Branding and design for MRUHacks 2025 as Marketing Lead.",
     thumbnails: [
       "/design/mruhacks2025/banner.png",
       "/design/mruhacks2025/registration-post.png",
@@ -113,15 +122,16 @@ export const projects: Project[] = [
   {
     id: 6,
     slug: "niteharts-merch",
-    title: "Niteharts 2025",
+    year: "2025",
+    title: "Niteharts Year 1",
     tags: ["graphic", "merch"],
     imageFolder: "/design/niteharts",
-    client: {
-      name: "Niteharts",
-      url: "https://www.instagram.com/niteharts/",
-    },
+    // client: {
+    //   name: "Niteharts",
+    //   url: "https://www.instagram.com/niteharts/",
+    // },
     description:
-      "Designed the majority of the merch for Niteharts music festival based in San Diego, CA. Worked closely with their creative director Zach Okami to build off of the branding done in collaboration with Studio Pending. We wanted to make designs easily associated with both the aesthetic of the festival itself as well as with the two headliners, ISOxo and Knock2.",
+      "Merch designs for Niteharts Year 1 Music Festival based in San Diego, CA.",
     thumbnails: [
       "/design/niteharts/00.jpg",
       "/design/niteharts/02.jpg",

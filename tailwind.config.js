@@ -15,8 +15,7 @@ module.exports = {
         muted: "#999999",
       },
       fontFamily: {
-        sans: ["var(--font-geist-mono)", "monospace"],
-        mono: ["var(--font-geist-mono)", "monospace"],
+        sans: ["var(--font-barlow)", "sans-serif"],
       },
     },
   },
