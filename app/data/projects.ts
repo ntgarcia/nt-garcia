@@ -34,6 +34,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 3,
+    slug: "isoxo-hardcore-diva",
+    year: "2026",
+    title: "ISOxo Hardcore Diva",
+    tags: ["graphic", "web", "merch", "motion"],
+    imageFolder: "/design/isoxo-hcd",
+    description:
+      "Flyer, tour poster, and merch design for ISOxo's Hardcore Diva tour and one-off shows.",
+    thumbnails: [
+      "/design/isoxo-hcd/01-ISOXO-HCD-TOUR-ANIMATED.mp4",
+      "/design/isoxo-hcd/02.jpg",
+      "/design/isoxo-hcd/03-HCD-ULTRA-TYPETREATMENTS.mp4",
+      "/design/isoxo-hcd/HCD-NY-V2-EDIT.jpg",
+    ],
+  },
+  {
     id: 12,
     slug: "mruhacks2026",
     year: "2026",
@@ -71,22 +87,6 @@ export const projects: Project[] = [
     imageFolder: "/design/zdk2",
     description: "Logo design for ZDK2, Zedd and Knock2's festival run for Summer 2026.",
     thumbnails: ["/design/zdk2/01-zdk2-logo-ig_0000_1.jpg"],
-  },
-  {
-    id: 3,
-    slug: "isoxo-hardcore-diva",
-    year: "2026",
-    title: "ISOxo Hardcore Diva",
-    tags: ["graphic", "web", "merch", "motion"],
-    imageFolder: "/design/isoxo-hcd",
-    description:
-      "Flyer, tour poster, and merch design for ISOxo's Hardcore Diva tour and one-off shows.",
-    thumbnails: [
-      "/design/isoxo-hcd/01-ISOXO-HCD-TOUR-ANIMATED.mp4",
-      "/design/isoxo-hcd/02.jpg",
-      "/design/isoxo-hcd/03-HCD-ULTRA-TYPETREATMENTS.mp4",
-      "/design/isoxo-hcd/HCD-NY-V2-EDIT.jpg",
-    ],
   },
   {
     id: 9,

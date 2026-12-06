@@ -118,7 +118,7 @@ function ProjectColumn({
     <section
       aria-hidden={!primary || undefined}
       // Only one copy shows on mobile, where projects stack as rows.
-      className={`relative md:h-dvh md:w-[25vw] md:flex-shrink-0 ${
+      className={`relative md:h-dvh md:w-[var(--col)] md:flex-shrink-0 ${
         primary ? "" : "hidden md:block"
       }`}
     >
@@ -379,23 +379,24 @@ export default function Portfolio() {
   return (
     // Mobile: a bar of at most half the screen on top, projects scrolling
     // in the rest. Desktop: a quarter on the left, projects on the right.
-    <div className="flex h-dvh flex-col overflow-hidden md:grid md:grid-cols-[25vw_75vw]">
+    <div className="flex h-dvh flex-col overflow-hidden md:grid md:grid-cols-[var(--col)_1fr]">
       {/* Logo, about, links, project list. */}
       <aside className="no-scrollbar flex max-h-[50dvh] flex-shrink-0 flex-col overflow-y-auto p-[10px] md:h-dvh md:max-h-none">
         {/* Side by side on mobile, stacked on desktop. */}
         <div className="flex items-start gap-3 md:flex-col md:gap-0">
-          <a href="/" className="block w-fit flex-shrink-0">
+          <a href="/" className="block w-fit flex-shrink-0 md:w-full">
             <img
               src="/signature.png"
               alt="Nathan Garcia"
-              className="h-auto w-[90px] md:w-[180px]"
+              className="h-auto w-[90px] md:w-full"
             />
           </a>
 
           <p className="max-w-[44ch] md:mt-3">
             is a graphic designer based in Calgary, Alberta working across
             brand identity, digital and physical assets for artists,
-            festivals, and organizations.
+            festivals, and organizations. Currently finishing a Bachelor in
+            Computer Information Systems at Mount Royal University.
           </p>
         </div>
 
