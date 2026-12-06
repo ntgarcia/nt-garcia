@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #000000;
+  /* Width of the sidebar and of each project column: a quarter of the
+     screen, capped so wide monitors fit more columns. */
+  --col: min(25vw, 420px);
 }
 
 body {
